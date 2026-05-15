@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Release Comm Builder</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#F8FAFC;min-height:100vh;padding:24px 16px}
+.wrap{max-width:1100px;margin:0 auto}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.logo{width:30px;height:30px;border-radius:8px;background:#2563EB;display:flex;align-items:center;justify-content:center;font-size:16px}
+h1{font-size:19px;font-weight:700;color:#0F172A}
+.sub{font-size:13px;color:#64748B;margin-bottom:16px}
+.tone-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tone-lbl{font-size:12px;font-weight:600;color:#0F172A}
+.tbtn{padding:5px 13px;border-radius:20px;border:1.5px solid #E2E8F0;background:#fff;color:#64748B;font-weight:600;font-size:12px;cursor:pointer}
+.tbtn.on{border-color:#2563EB;background:rgba(37,99,235,.08);color:#2563EB}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border-radius:14px;border:1px solid #E2E8F0;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field{margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:600;color:#0F172A;margin-bottom:5px}
+label em{font-style:normal;font-weight:400;color:#64748B}
+input,textarea{width:100%;padding:9px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:13px;color:#0F172A;background:#F8FAFC;outline:none;font-family:inherit}
+input.er,textarea.er{border-color:#DC2626;background:#FEF2F2}
+textarea{resize:vertical}
+.hint{font-size:11px;color:#64748B;margin-top:3px}
+.etxt{font-size:11px;color:#DC2626;margin-top:3px;display:none}
+.crow{display:flex;justify-content:space-between;margin-top:3px}
+.cc{font-size:11px;font-weight:600;color:#64748B}
+.brow{display:flex;gap:10px;margin-top:4px}
+.bprim{flex:1;padding:10px 0;background:#2563EB;color:#fff;border:none;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit}
+.bclr{padding:10px 14px;background:transparent;color:#64748B;border:1.5px solid #E2E8F0;border-radius:8px;font-weight:500;font-size:13px;cursor:pointer;font-family:inherit}
+.sbar{display:none;margin-top:12px;align-items:center;justify-content:space-between;background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.3);border-radius:8px;padding:10px 14px}
+.sbar.on{display:flex}
+.stxt{font-size:13px;color:#16A34A;font-weight:600}
+.bcopy{padding:6px 14px;background:#2563EB;color:#fff;border:none;border-radius:6px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit}
+.bcopy.dn{background:#16A34A}
+.psticky{position:sticky;top:24px}
+.phdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ptitle{font-size:12px;font-weight:600;color:#0F172A}
+.pacts{display:flex;gap:8px;align-items:center}
+.badge{font-size:11px;color:#64748B;background:rgba(37,99,235,.08);padding:3px 10px;border-radius:20px;font-weight:500}
+.bctop{padding:5px 14px;background:#2563EB;color:#fff;border:none;border-radius:6px;font-weight:600;font-size:11px;cursor:pointer;font-family:inherit;display:none}
+.bctop.on{display:block}.bctop.dn{background:#16A34A}
+.slkwrap{height:520px;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.slktop{background:#19171D;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #333;flex-shrink:0}
+.slkch{color:#fff;font-weight:700;font-size:14px}
+.slkbdg{color:#888;font-size:12px;margin-left:auto}
+.slkbody{background:#1A1D21;flex:1;overflow-y:auto;padding:16px 12px}
+.slkmsg{display:flex;gap:10px;align-items:flex-start}
+.slkav{width:36px;height:36px;border-radius:6px;background:#2563EB;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.slkav.cs{background:#27AE60}.slkav.ur{background:#C0392B}
+.slknm{color:#fff;font-weight:700;font-size:14px}
+.slktm{color:#888;font-size:11px;margin-left:8px}
+.slkcnt{color:#D1D2D3;font-size:13px;line-height:1.8;margin-top:4px}
+.slkcnt strong{color:#fff}
+.slkinp{background:#1A1D21;padding:10px 12px;border-top:1px solid #333;flex-shrink:0}
+.slkfi{background:#2C2D30;border-radius:6px;padding:8px 12px;color:#666;font-size:13px}
+.pfoot{font-size:11px;color:#64748B;margin-top:8px;text-align:center}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.psticky{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="logo">&#128230;</div>
+    <h1>Release Comm Builder</h1>
+  </div>
+  <p class="sub">Fill in the details on the left &mdash; see your Slack message live on the right.</p>
+
+  <div class="tone-row">
+    <span class="tone-lbl">Tone</span>
+    <button class="tbtn on" data-t="formal">Formal</button>
+    <button class="tbtn"    data-t="casual">Casual</button>
+    <button class="tbtn"    data-t="urgent">Urgent</button>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="two">
+          <div>
+            <label>Your Name</label>
+            <input id="sender" placeholder="e.g. Piyanut"/>
+            <p class="hint">Shows as sender in preview</p>
+          </div>
+          <div>
+            <label>Release Name <em>*</em></label>
+            <input id="rname" placeholder="e.g. v2.4.1"/>
+            <p class="etxt" id="e-rname">Required</p>
+          </div>
+        </div>
+        <div class="field">
+          <label>Release Date <em>*</em></label>
+          <input type="date" id="rdate"/>
+          <p class="etxt" id="e-rdate">Required</p>
+        </div>
+        <div class="field">
+          <label>Who Is Affected <em>*</em></label>
+          <input id="affected" placeholder="e.g. CS Team, All Users"/>
+          <p class="etxt" id="e-affected">Required</p>
+        </div>
+        <div class="field">
+          <label>What Was Released <em>*</em></label>
+          <textarea id="changes" rows="4" placeholder="One item per line"></textarea>
+          <div class="crow">
+            <p class="hint">Each line becomes a bullet</p>
+            <span class="cc" id="cc">0/4000</span>
+          </div>
+          <p class="etxt" id="e-changes">Required</p>
+        </div>
+        <div class="field">
+          <label>Known Issues <em>(optional)</em></label>
+          <textarea id="issues" rows="3" placeholder="e.g. Export slow for large datasets."></textarea>
+        </div>
+        <div class="field" style="margin-bottom:18px">
+          <label>Action Required <em>(optional)</em></label>
+          <input id="action" placeholder="e.g. Clear app cache before next login."/>
+        </div>
+        <div class="brow">
+          <button class="bprim" id="btnGen">Confirm and Copy</button>
+          <button class="bclr" id="btnClr">Clear</button>
+        </div>
+        <div class="sbar" id="sbar">
+          <span class="stxt">Message ready to send!</span>
+          <button class="bcopy" id="cb">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="psticky">
+      <div class="phdr">
+        <span class="ptitle">Live Slack Preview</span>
+        <div class="pacts">
+          <button class="bctop" id="cbt">Copy</button>
+          <span class="badge">Updates as you type</span>
+        </div>
+      </div>
+      <div class="slkwrap">
+        <div class="slktop">
+          <span>&#128274;</span>
+          <span class="slkch">#release-announcements</span>
+          <span class="slkbdg">preview</span>
+        </div>
+        <div class="slkbody">
+          <div class="slkmsg">
+            <div class="slkav" id="av">R</div>
+            <div style="flex:1">
+              <span class="slknm" id="nm">Release Bot</span>
+              <span class="slktm" id="tm"></span>
+              <div class="slkcnt" id="cnt"></div>
+            </div>
+          </div>
+        </div>
+        <div class="slkinp"><div class="slkfi">Message #release-announcements</div></div>
+      </div>
+      <p class="pfoot">Bold renders in Slack &middot; Click Confirm to enable Copy</p>
+    </div>
+  </div>
+</div>
+
+<script>
+var tone = "formal";
+var committed = false;
+var copyTmr = null;
+var MK = "rcb9";
+
+var HEADS  = { formal: "📦 Release Update",      casual: "👋 Hey team! New release", urgent: "🚨 URGENT Release"         };
+var WHATS  = { formal: "🚀 What's New",          casual: "🎉 Here's what changed",   urgent: "🔴 Critical Changes"       };
+var KIS    = { formal: "⚠️ Known Issues",        casual: "🐛 Heads up on these",     urgent: "⚠️ Known Issues - READ CAREFULLY" };
+var ACTS   = { formal: "✅ Action Required",     casual: "☝️ One thing to do",       urgent: "🔴 Immediate Action Required" };
+var FOOTS  = { formal: "For questions contact the Product team.", casual: "Questions? Just ping us!", urgent: "Action this immediately. Contact the Product team with any blockers." };
+var AVCOL  = { formal: "#2563EB",                casual: "#27AE60",                  urgent: "#C0392B"                  };
+
+function gv(id) {
+  var el = document.getElementById(id);
+  return el ? el.value : "";
+}
+
+function fmtDate(s) {
+  if (!s) return "[Date]";
+  var p = s.split("-");
+  var d = new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]));
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function getBullets() {
+  var raw = gv("changes");
+  var lines = raw.split("\n");
+  var out = [];
+  for (var i = 0; i < lines.length; i++) {
+    var l = lines[i].trim();
+    if (l) out.push(l);
+  }
+  return out.length ? out : ["[What was released]"];
+}
+
+function buildPreview() {
+  var sender   = gv("sender").trim()   || "Release Bot";
+  var nm       = gv("rname").trim()    || "[Release Name]";
+  var dt       = fmtDate(gv("rdate"));
+  var af       = gv("affected").trim() || "[Who is affected]";
+  var bullets  = getBullets();
+  var issuesTxt = gv("issues").trim();
+  var actionTxt = gv("action").trim();
+
+  var av = document.getElementById("av");
+  av.textContent = sender.charAt(0).toUpperCase();
+  av.style.background = AVCOL[tone];
+
+  document.getElementById("nm").textContent = sender;
+  document.getElementById("tm").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+  var html = "<strong>" + HEADS[tone] + " - " + nm + "</strong><br>";
+  html += "Date: " + dt + "<br>";
+  html += "Affected: " + af + "<br><br>";
+  html += "<strong>" + WHATS[tone] + "</strong><br>";
+  for (var i = 0; i < bullets.length; i++) {
+    html += "&bull; " + bullets[i] + "<br>";
+  }
+  if (issuesTxt) {
+    html += "<br><strong>" + KIS[tone] + "</strong><br>" + issuesTxt.replace(/\n/g, "<br>") + "<br>";
+  }
+  if (actionTxt) {
+    html += "<br><strong>" + ACTS[tone] + "</strong><br>" + actionTxt + "<br>";
+  }
+  html += "<br><span style='color:#888'>-</span><br>" + FOOTS[tone];
+  document.getElementById("cnt").innerHTML = html;
+}
+
+function buildPlain() {
+  var nm       = gv("rname").trim()    || "[Release Name]";
+  var dt       = fmtDate(gv("rdate"));
+  var af       = gv("affected").trim() || "[Who is affected]";
+  var bullets  = getBullets();
+  var issuesTxt = gv("issues").trim();
+  var actionTxt = gv("action").trim();
+
+  var BOLD_HEADS = { formal: "Release Update",    casual: "Hey team! New release", urgent: "URGENT Release"              };
+  var BOLD_WHATS = { formal: "What's New",        casual: "Here's what changed",   urgent: "Critical Changes"            };
+  var BOLD_KIS   = { formal: "Known Issues",      casual: "Heads up on these",     urgent: "Known Issues - READ CAREFULLY" };
+  var BOLD_ACTS  = { formal: "Action Required",   casual: "One thing to do",       urgent: "Immediate Action Required"   };
+  var EMOJ_HEAD  = { formal: "📦", casual: "👋", urgent: "🚨" };
+  var EMOJ_WHAT  = { formal: "🚀", casual: "🎉", urgent: "🔴" };
+  var EMOJ_KI    = { formal: "⚠️", casual: "🐛", urgent: "⚠️" };
+  var EMOJ_ACT   = { formal: "✅", casual: "☝️", urgent: "🔴" };
+
+  var out = EMOJ_HEAD[tone] + " *" + BOLD_HEADS[tone] + " - " + nm + "*\n";
+  out += "*Date:* " + dt + "\n";
+  out += "*Affected:* " + af + "\n\n";
+  out += EMOJ_WHAT[tone] + " *" + BOLD_WHATS[tone] + "*\n";
+  for (var i = 0; i < bullets.length; i++) {
+    out += "• " + bullets[i] + "\n";
+  }
+  if (issuesTxt) out += "\n" + EMOJ_KI[tone] + " *" + BOLD_KIS[tone] + "*\n" + issuesTxt + "\n";
+  if (actionTxt) out += "\n" + EMOJ_ACT[tone] + " *" + BOLD_ACTS[tone] + "*\n" + actionTxt + "\n";
+  out += "\n—\n" + FOOTS[tone];
+  return out;
+}
+
+function doRender() { buildPreview(); }
+
+function onFieldInput(f) {
+  doRender();
+  document.getElementById("e-" + f).style.display = "none";
+  document.getElementById(f).classList.remove("er");
+  if (committed) {
+    committed = false;
+    document.getElementById("sbar").classList.remove("on");
+    document.getElementById("cbt").classList.remove("on");
+  }
+}
+
+function onChangesInput() {
+  onFieldInput("changes");
+  var l = gv("changes").length;
+  var el = document.getElementById("cc");
+  var note = l > 4000 ? " - may truncate!" : l > 3000 ? " - long for Slack" : "";
+  el.textContent = l + "/4000" + note;
+  el.style.color = l > 4000 ? "#DC2626" : l > 3000 ? "#D97706" : "#64748B";
+}
+
+function doValidate() {
+  var pass = true;
+  var fields = ["rname", "rdate", "affected", "changes"];
+  for (var i = 0; i < fields.length; i++) {
+    var f = fields[i];
+    var empty = !gv(f).trim();
+    document.getElementById("e-" + f).style.display = empty ? "block" : "none";
+    document.getElementById(f).classList.toggle("er", empty);
+    if (empty) pass = false;
+  }
+  return pass;
+}
+
+function doGenerate() {
+  if (!doValidate()) return;
+  try {
+    localStorage.setItem(MK, JSON.stringify({ rname: gv("rname"), affected: gv("affected"), sender: gv("sender") }));
+  } catch(e) {}
+  committed = true;
+  document.getElementById("sbar").classList.add("on");
+  document.getElementById("cbt").classList.add("on");
+  document.getElementById("cb").textContent = "Copy";
+  document.getElementById("cb").classList.remove("dn");
+  document.getElementById("cbt").textContent = "Copy";
+  document.getElementById("cbt").classList.remove("dn");
+}
+
+function buildRichHTML() {
+  var nm        = gv("rname").trim()    || "[Release Name]";
+  var dt        = fmtDate(gv("rdate"));
+  var af        = gv("affected").trim() || "[Who is affected]";
+  var bullets   = getBullets();
+  var issuesTxt = gv("issues").trim();
+  var actionTxt = gv("action").trim();
+
+  var EMOJ_HEAD = { formal: "📦", casual: "👋", urgent: "🚨" };
+  var EMOJ_WHAT = { formal: "🚀", casual: "🎉", urgent: "🔴" };
+  var EMOJ_KI   = { formal: "⚠️", casual: "🐛", urgent: "⚠️" };
+  var EMOJ_ACT  = { formal: "✅", casual: "☝️", urgent: "🔴" };
+  var BOLD_HEADS = { formal: "Release Update",  casual: "Hey team! New release", urgent: "URGENT Release" };
+  var BOLD_WHATS = { formal: "What's New",      casual: "Here's what changed",   urgent: "Critical Changes" };
+  var BOLD_KIS   = { formal: "Known Issues",    casual: "Heads up on these",     urgent: "Known Issues - READ CAREFULLY" };
+  var BOLD_ACTS  = { formal: "Action Required", casual: "One thing to do",       urgent: "Immediate Action Required" };
+
+  var h = "";
+  h += "<p>" + EMOJ_HEAD[tone] + " <strong>" + BOLD_HEADS[tone] + " - " + nm + "</strong></p>";
+  h += "<p><strong>Date:</strong> " + dt + "</p>";
+  h += "<p><strong>Affected:</strong> " + af + "</p>";
+  h += "<p>" + EMOJ_WHAT[tone] + " <strong>" + BOLD_WHATS[tone] + "</strong></p>";
+  h += "<ul>";
+  for (var i = 0; i < bullets.length; i++) {
+    h += "<li>" + bullets[i] + "</li>";
+  }
+  h += "</ul>";
+  if (issuesTxt) {
+    h += "<p>" + EMOJ_KI[tone] + " <strong>" + BOLD_KIS[tone] + "</strong></p>";
+    h += "<p>" + issuesTxt.replace(/\n/g, "<br>") + "</p>";
+  }
+  if (actionTxt) {
+    h += "<p>" + EMOJ_ACT[tone] + " <strong>" + BOLD_ACTS[tone] + "</strong></p>";
+    h += "<p>" + actionTxt + "</p>";
+  }
+  h += "<p>—</p><p>" + FOOTS[tone] + "</p>";
+  return h;
+}
+
+function doCopy() {
+  var html = buildRichHTML();
+  var plain = buildPlain();
+  try {
+    var item = new ClipboardItem({
+      "text/html":  new Blob([html],  { type: "text/html"  }),
+      "text/plain": new Blob([plain], { type: "text/plain" })
+    });
+    navigator.clipboard.write([item]);
+  } catch(e) {
+    navigator.clipboard.writeText(plain);
+  }
+  document.getElementById("cb").textContent = "Copied!";
+  document.getElementById("cb").classList.add("dn");
+  document.getElementById("cbt").textContent = "Copied!";
+  document.getElementById("cbt").classList.add("dn");
+  clearTimeout(copyTmr);
+  copyTmr = setTimeout(function() {
+    document.getElementById("cb").textContent = "Copy";
+    document.getElementById("cb").classList.remove("dn");
+    document.getElementById("cbt").textContent = "Copy";
+    document.getElementById("cbt").classList.remove("dn");
+  }, 3500);
+}
+
+function doClear() {
+  var fields = ["rname", "rdate", "affected", "changes", "issues", "action"];
+  for (var i = 0; i < fields.length; i++) {
+    var f = fields[i];
+    document.getElementById(f).value = "";
+    document.getElementById(f).classList.remove("er");
+    var e = document.getElementById("e-" + f);
+    if (e) e.style.display = "none";
+  }
+  document.getElementById("cc").textContent = "0/4000";
+  document.getElementById("cc").style.color = "#64748B";
+  committed = false;
+  document.getElementById("sbar").classList.remove("on");
+  document.getElementById("cbt").classList.remove("on");
+  doRender();
+}
+
+window.onload = function() {
+  try {
+    var m = JSON.parse(localStorage.getItem(MK) || "{}");
+    if (m.rname)    document.getElementById("rname").value    = m.rname;
+    if (m.affected) document.getElementById("affected").value = m.affected;
+    if (m.sender)   document.getElementById("sender").value   = m.sender;
+  } catch(e) {}
+
+  var tbtns = document.querySelectorAll(".tbtn");
+  for (var i = 0; i < tbtns.length; i++) {
+    (function(btn) {
+      btn.addEventListener("click", function() {
+        tone = btn.getAttribute("data-t");
+        for (var j = 0; j < tbtns.length; j++) tbtns[j].classList.remove("on");
+        btn.classList.add("on");
+        committed = false;
+        document.getElementById("sbar").classList.remove("on");
+        document.getElementById("cbt").classList.remove("on");
+        doRender();
+      });
+    })(tbtns[i]);
+  }
+
+  document.getElementById("sender").addEventListener("input",   function() { doRender(); });
+  document.getElementById("rname").addEventListener("input",    function() { onFieldInput("rname"); });
+  document.getElementById("rdate").addEventListener("input",    function() { onFieldInput("rdate"); });
+  document.getElementById("affected").addEventListener("input", function() { onFieldInput("affected"); });
+  document.getElementById("changes").addEventListener("input",  function() { onChangesInput(); });
+  document.getElementById("issues").addEventListener("input",   function() { doRender(); });
+  document.getElementById("action").addEventListener("input",   function() { doRender(); });
+  document.getElementById("btnGen").addEventListener("click",   doGenerate);
+  document.getElementById("btnClr").addEventListener("click",   doClear);
+  document.getElementById("cb").addEventListener("click",       doCopy);
+  document.getElementById("cbt").addEventListener("click",      doCopy);
+
+  doRender();
+};
+</script>
+</body>
+</html>
